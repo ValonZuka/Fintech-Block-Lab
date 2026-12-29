@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUILYNX FinTech & Blockchain Lab | fintech.aquilynx.tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.min.js"></script>
+</head>
+<body class="bg-primary text-primary">
+  <nav class="bg-card border-b border-base backdrop-blur sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-4 flex-wrap">
+      <div class="flex items-center gap-3">
+        <img src="./logo.png" class="logo-img" alt="AQUILYNX logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none" class="logo-svg">
+          <path d="M18 2 L30 8 L30 28 L18 34 L6 28 L6 8 Z" stroke="url(#gold)" stroke-width="1.5" fill="#050507" />
+          <path d="M18 8 L26 12 L26 24 L18 28 L10 24 L10 12 Z" stroke="url(#gold)" stroke-width="1" fill="#0C0C10" />
+          <defs>
+            <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F8E7A1" />
+              <stop offset="55%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#9A6B16" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div class="tracking-wide font-bold text-sm text-gold" data-i18n="brand_wordmark">AQUILYNX</div>
+          <div class="text-xxs text-muted" data-i18n="brand_tagline">Programmable Finance, Institutional Precision</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1 border border-base rounded-full px-2 py-1">
+          <button onclick="setLang('sq')" class="px-2 py-0.5 text-xs rounded-full bg-gold text-black font-bold">SQ</button>
+          <button onclick="setLang('en')" class="px-2 py-0.5 text-xs text-muted">EN</button>
+        </div>
+        <span id="walletStatus" class="badge badge-ethers" data-i18n="wallet_sim">Modaliteti Simulim</span>
+      </div>
+    </div>
+    <div class="border-t border-base">
+      <div class="max-w-7xl mx-auto px-6 flex gap-4 overflow-x-auto py-2 text-xs text-secondary">
+        <a href="#tab-eurobridge" class="nav-item text-gold" onclick="openTab('tab-eurobridge');return false" data-i18n="nav_eurobridge">EuroBridge B2B</a>
+        <a href="#tab-rwa" class="nav-item" onclick="openTab('tab-rwa');return false" data-i18n="nav_rwa">RWA Tokenizim</a>
+        <a href="#tab-defi" class="nav-item" onclick="openTab('tab-defi');return false" data-i18n="nav_defi">DeFi Risk & Treasury</a>
+        <a href="#tab-regmatrix" class="nav-item" onclick="openTab('tab-regmatrix');return false" data-i18n="nav_regmatrix">Matrica Regullore</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 space-y-10">
+    <div id="tab-eurobridge" class="lab-tab space-y-8">
+      <section class="bg-card border border-base rounded-2xl p-6 md:p-8 backdrop-blur">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="badge badge-mica" data-i18n="badge_mica">MiCA 2023/1114</span>
+          <span class="badge badge-tfr" data-i18n="badge_tfr">TFR 2023/1113</span>
+          <span class="badge badge-cbk" data-i18n="badge_cbk">CBK Reg 2025</span>
+          <span class="badge badge-ifrs" data-i18n="badge_ifrs">IFRS</span>
+          <span class="badge badge-solidity" data-i18n="badge_solidity">Solidity</span>
+          <span class="badge badge-ethers" data-i18n="badge_ethers">Ethers.js v6</span>
+        </div>
+        <h1 class="text-gold" data-i18n="eb_title">Pagesa të Rregulluara, Travel Rule & Kontabiliteti IFRS</h1>
+        <p class="text-secondary mt-2 text-sm" data-i18n="eb_subtitle">Zbaton Rregulloren e BE-së 2023/1113 (TFR) dhe kontabilitetin ndërkombëtar IFRS.</p>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-6">
+          <section class="bg-card border border-base rounded-2xl p-6 backdrop-blur">
+            <h2 class="text-lg text-gold mb-1" data-i18n="eb_section">01 · Pagesa B2B & Travel Rule</h2>
+            <p class="text-xs text-secondary mb-5" data-i18n="eb_kyc_desc">Zgjidh një entitet të verifikuar ose një portofol me rrezik të lartë.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-xs font-medium text-secondary mb-1" data-i18n="eb_originator">Dërguesi (Originator)</label>
+                <input id="senderName" type="text" value="AQUILYNX L.L.C., NUI: 811234567, Prishtinë" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-secondary mb-1" data-i18n="eb_invoice">Numri i Faturës</label>
+                <input id="invoiceId" type="text" value="INV-2026-089" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" />
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-xs font-medium text-secondary mb-1" data-i18n="eb_beneficiary">Zgjidh Furnitorin (KYC / Whitelist)</label>
+              <select id="recipientSelect" onchange="handleRecipientChange()" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm">
+                <option value="verified_de">✅ Müller Logistik GmbH (DE · VAT DE298347123 · KYC Verified)</option>
+                <option value="verified_al">✅ AlbaTech Solutions Sh.p.k (AL · NIPT L81928374A · KYC Verified)</option>
+                <option value="unverified_risk">⛔ Unverified Mixer-Linked Wallet (0x000…dEaD · Red Flag)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-medium text-secondary mb-1" data-i18n="eb_wallet_label">Adresa e Portofolit Marrës</label>
+                <input id="recipientAddress" type="text" value="0x70997970C51812dc3A010C7d01b50e0d17dc79C8" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-secondary mb-1" data-i18n="eb_amount_label">Shuma (EURC / USDC)</label>
+                <input id="amountEur" type="number" value="2500" oninput="checkAML()" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono font-bold" />
+              </div>
+            </div>
+            <div id="amlAlert" class="hidden mb-4 p-3 rounded-lg border border-red-500/40 bg-red-500/10 text-red-300 text-xs"></div>
+            <div class="mb-5">
+              <label class="block text-xs font-medium text-secondary mb-1" data-i18n="eb_contract_label">Adresa e Smart Contract në Sepolia (Opsionale)</label>
+              <input id="contractAddress" type="text" placeholder="0x… (Lëre bosh për Simulim të plotë Auditimi)" class="w-full bg-elevated border border-base rounded-lg px-3 py-1.5 text-xs font-mono" />
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="processPayment(false)" class="btn btn-primary flex-1 text-xs" data-i18n="eb_simulate">Ekzekuto Pagesën & Gjenero Kontabilitetin</button>
+              <button onclick="simulateSmurfing()" class="btn btn-secondary text-xs" data-i18n="eb_smurfing">Simulo Smurfing (€9,900)</button>
+            </div>
+          </section>
+        </div>
+        <div class="lg:col-span-5 space-y-6">
+          <section class="bg-card border border-base rounded-2xl p-6 backdrop-blur">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-lg text-gold" data-i18n="eb_ifrs_title">02 · Kontabiliteti & Prova</h2>
+              <div class="flex gap-2">
+                <button onclick="exportCSV()" class="btn btn-secondary text-xxs px-3 py-1.5" data-i18n="eb_export_csv">Eksporto CSV</button>
+                <button onclick="exportJSON()" class="btn btn-secondary text-xxs px-3 py-1.5" data-i18n="eb_export_json">Eksporto JSON</button>
+              </div>
+            </div>
+            <div id="emptyState" class="text-center py-10 text-muted text-sm border border-dashed border-base rounded-xl" data-i18n="eb_empty_state">Ekzekutoni një pagesë për të gjeneruar regjistrimin kontabël.</div>
+            <div id="auditOutput" class="hidden space-y-4">
+              <div class="bg-elevated border border-base rounded-xl p-4">
+                <div class="text-xs font-bold text-emerald-400 uppercase mb-2" data-i18n="eb_journal_title">Regjistrimi Kontabël Automatik (Journal Entry)</div>
+                <table class="table text-xs">
+                  <thead>
+                    <tr class="border-b border-base text-secondary">
+                      <th class="py-1.5 text-left" data-i18n="eb_account">Llogaria</th>
+                      <th class="py-1.5 text-left">Emri</th>
+                      <th class="py-1.5 text-right" data-i18n="eb_debit">Debi (€)</th>
+                      <th class="py-1.5 text-right" data-i18n="eb_credit">Kredi (€)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="journalBody" class="divide-y divide-elevated text-secondary"></tbody>
+                </table>
+                <div id="balanceNote" class="text-xs text-emerald-400 mt-2 font-mono" data-i18n="eb_balance_ok">Bilanci i Verifikuar: Debi = Kredi</div>
+              </div>
+              <div class="bg-elevated border border-base rounded-xl p-4 space-y-2 text-xs">
+                <div class="font-bold text-blue-400 uppercase" data-i18n="eb_travelrule_title">Prova e Auditimit & Travel Rule</div>
+                <div><span class="text-secondary" data-i18n="eb_hash_label">Travel Rule Hash:</span> <code id="outHash" class="text-emerald-300 break-all"></code></div>
+                <div><span class="text-secondary" data-i18n="eb_tx_label">Tx Hash:</span> <code id="outTx" class="text-slate-300 break-all"></code></div>
+                <div><span class="text-secondary" data-i18n="eb_block_label">Block:</span> <code id="outBlock"></code></div>
+                <div><span class="text-secondary" data-i18n="eb_gas_label">Gas:</span> <code id="outGas"></code></div>
+                <div class="pt-2"><a id="etherscanLink" href="#" target="_blank" class="text-gold hover:underline font-medium" data-i18n="eb_verify_link">Verifiko transaksionin në Sepolia Etherscan ↗</a></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-rwa" class="lab-tab hidden space-y-8">
+      <section class="bg-card border border-base rounded-2xl p-6 md:p-8 backdrop-blur">
+        <h2 class="text-lg text-gold mb-1" data-i18n="rwa_section">03 · Tokenizimi i Aseteve Reale (ERC-3643)</h2>
+        <p class="text-xs text-secondary" data-i18n="rwa_subtitle">Si asetet reale mbështillen në një SPV ligjor dhe emitohen si tokena me leje.</p>
+      </section>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section class="bg-card border border-base rounded-2xl p-6 backdrop-blur">
+          <h3 class="text-sm text-gold mb-4" data-i18n="rwa_asset_title">Zgjidh Asetin Real për Tokenizim</h3>
+          <select class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm mb-4">
+            <option>Commercial Real Estate Bond (€4.2M)</option>
+            <option>B2B Invoice Factoring Pool (€850K)</option>
+            <option>Tokenized T-Bill Fund ($12M)</option>
+          </select>
+          <div class="bg-elevated border border-base rounded-xl p-4 text-xs space-y-1 text-secondary">
+            <div data-i18n="rwa_spv_title"><strong>Struktura Ligjore: SPV</strong></div>
+            <div data-i18n="rwa_spv_desc">Aseti transferohet në një SPV bankruptcy-remote; tokeni ERC-3643 përfaqëson të drejta të garantuara.</div>
+            <div class="pt-2 space-y-1">
+              <div>1 · Aseti Real → SPV</div>
+              <div>2 · SPV Ligjor (Bankruptcy-Remote) → 3 · Tokenizim ERC-3643 (Permissioned)</div>
+              <div>4 · Transferim KYC/AML-Enforced</div>
+            </div>
+          </div>
+        </section>
+        <section class="bg-card border border-base rounded-2xl p-6 backdrop-blur">
+          <h3 class="text-sm text-gold mb-4" data-i18n="rwa_test_title">Test Interaktiv i Transferimit</h3>
+          <div class="flex flex-wrap gap-3 mb-4">
+            <button onclick="handleRwaTry('erc20')" class="btn btn-secondary text-xs" data-i18n="rwa_try_erc20">Provo Transferin me ERC-20</button>
+            <button onclick="handleRwaTry('erc3643-block')" class="btn btn-danger text-xs">ERC-3643 → Recipient Not Whitelisted</button>
+            <button onclick="handleRwaTry('erc3643-ok')" class="btn btn-accent text-xs" data-i18n="rwa_try_erc3643">ERC-3643 → Verified Recipient</button>
+          </div>
+          <div id="rwaResult" class="bg-elevated border border-base rounded-xl p-4 text-xs text-secondary" data-i18n="rwa_result">Rezultati i Testit</div>
+        </section>
+      </div>
+    </div>
+
+    <div id="tab-defi" class="lab-tab hidden space-y-8">
+      <section class="bg-card border border-base rounded-2xl p-6 md:p-8 backdrop-blur">
+        <h2 class="text-lg text-gold mb-1" data-i18n="defi_section">04 · DeFi Risk & Treasury Lab</h2>
+        <p class="text-xs text-secondary" data-i18n="defi_subtitle">Simulator interaktiv i AMM (x·y=k) dhe kalkulator i Health Factor.</p>
+      </section>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section class="bg-card border border-base rounded-2xl p-6 backdrop-blur">
+          <h3 class="text-sm text-gold mb-4" data-i18n="defi_amm_title">Simulator AMM — Constant Product (x·y = k)</h3>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div><label class="block text-xs text-secondary mb-1" data-i18n="defi_reserve_eth">Rezerva ETH</label><input id="ammEth" type="number" value="1000" oninput="updateAMM()" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" /></div>
+            <div><label class="block text-xs text-secondary mb-1" data-i18n="defi_reserve_eurc">Rezerva EURC</label><input id="ammEurc" type="number" value="2000000" oninput="updateAMM()" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div><label class="block text-xs text-secondary mb-1" data-i18n="defi_swap_in">Shuma për Swap (EURC → ETH)</label><input id="swapIn" type="number" value="1000" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" /></div>
+            <div class="flex items-end"><button onclick="runSwap()" class="btn btn-primary w-full" data-i18n="defi_swap_btn">Ekzekuto Swap</button></div>
+          </div>
+          <div class="bg-elevated border border-base rounded-xl p-4 grid grid-cols-2 gap-3 text-xs">
+            <div data-i18n="defi_spot_price">Spot Price: <code id="ammSpot" class="text-gold">2000.00</code></div>
+            <div data-i18n="defi_new_k">k i Ri: <code id="ammK" class="text-gold">2000000000</code></div>
+            <div data-i18n="defi_swap_out">Output ETH: <code id="ammOut" class="text-emerald-400">0</code></div>
+            <div data-i18n="defi_price_impact">Price Impact: <code id="ammPriceImpact" class="text-amber-400">0%</code></div>
+            <div data-i18n="defi_lp_fee">LP Fee: <code id="ammFee" class="text-muted">0</code></div>
+          </div>
+        </section>
+        <section class="bg-card border border-base rounded-2xl p-6 backdrop-blur">
+          <h3 class="text-sm text-gold mb-4" data-i18n="defi_lend_title">Kalkulatori i Health Factor (Lending)</h3>
+          <div class="grid grid-cols-1 gap-4 mb-4">
+            <div><label class="block text-xs text-secondary mb-1" data-i18n="defi_collateral">Vlera e Kolateralit (ETH)</label><input id="hfCollateral" type="number" value="100" oninput="updateHealthFactor()" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" /></div>
+            <div><label class="block text-xs text-secondary mb-1" data-i18n="defi_ltv">LTV Ratio (%)</label><input id="hfLtv" type="number" value="75" oninput="updateHealthFactor()" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" /></div>
+            <div><label class="block text-xs text-secondary mb-1" data-i18n="defi_borrowed">Stablecoins të Huazuara (EURC)</label><input id="hfBorrowed" type="number" value="60" oninput="updateHealthFactor()" class="w-full bg-elevated border border-base rounded-lg px-3 py-2 text-sm font-mono" /></div>
+          </div>
+          <div class="bg-elevated border border-base rounded-xl p-4 flex items-center justify-between gap-2 flex-wrap">
+            <div><div class="text-xs text-secondary" data-i18n="defi_hf">Health Factor</div><div id="hfValue" class="font-mono text-2xl font-bold text-emerald-400">1.25</div></div>
+            <div><span id="hfBadge" class="status-safe px-2 py-1 rounded text-xs font-bold" data-i18n="defi_hf_safe">I Sigurt (> 1.0)</span></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button onclick="applyStressTest('2020')" class="btn btn-secondary text-xs" data-i18n="defi_stress_2020">March 2020 Crash</button>
+            <button onclick="applyStressTest('ust')" class="btn btn-secondary text-xs" data-i18n="defi_stress_ust">UST De-peg</button>
+            <button onclick="resetDefi()" class="btn btn-accent text-xs" data-i18n="defi_stress_reset">Reset</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="tab-regmatrix" class="lab-tab hidden space-y-8">
+      <section class="bg-card border border-base rounded-2xl p-6 md:p-8 backdrop-blur">
+        <h2 class="text-lg text-gold mb-1" data-i18n="reg_section">05 · Matrica Regullore & Kontabël</h2>
+        <p class="text-xs text-secondary mb-4" data-i18n="reg_subtitle">Session 2, 3, 4 & 10 — Mbulim i plotë i kuadrit regulator.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button onclick="filterRegMatrix('all')" class="reg-filter-btn text-gold border-b border-gold px-2 py-1 text-xs" data-i18n="reg_filter_all">Të Gjitha</button>
+          <button onclick="filterRegMatrix('eu')" class="reg-filter-btn text-secondary px-2 py-1 text-xs" data-i18n="reg_filter_eu">Bashkimi Europian</button>
+          <button onclick="filterRegMatrix('uk')" class="reg-filter-btn text-secondary px-2 py-1 text-xs" data-i18n="reg_filter_uk">Mbretëria e Bashkuar</button>
+          <button onclick="filterRegMatrix('us')" class="reg-filter-btn text-secondary px-2 py-1 text-xs" data-i18n="reg_filter_us">Shtetet e Bashkuara</button>
+          <button onclick="filterRegMatrix('xk')" class="reg-filter-btn text-secondary px-2 py-1 text-xs" data-i18n="reg_filter_xk">Kosova & Shqipëria</button>
+        </div>
+        <div class="overflow-x-auto bg-elevated border border-base rounded-xl">
+          <table class="table text-sm w-full">
+            <thead>
+              <tr class="border-b border-base text-secondary">
+                <th class="text-left font-mono" data-i18n="reg_col_jurisdiction">Jurisdiksioni</th>
+                <th class="text-left" data-i18n="reg_col_regulation">Rregullorja</th>
+                <th data-i18n="reg_col_status">Statusi</th>
+                <th class="text-left" data-i18n="reg_col_accounting">Kontabiliteti</th>
+              </tr>
+            </thead>
+            <tbody id="regMatrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-card border-t border-base backdrop-blur mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-8 text-xs text-muted text-center space-y-1">
+      <div data-i18n="footer_line">AQUILYNX L.L.C. — Software Studio · Tech Academy · Security & Web3 Labs, Prishtinë, Kosovë</div>
+      <div data-i18n="footer_note">Platformë edukative për demonstrime compliance.</div>
+      <div data-i18n="footer_build">E ndërtuar me Claude Code</div>
+    </div>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
