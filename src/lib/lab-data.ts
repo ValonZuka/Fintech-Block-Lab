@@ -44,21 +44,111 @@ export const RWA_ASSETS = [
 ] as const;
 
 export const REGULATORY_DATA = [
-  { jurisdiction: "European Union", regulation: "MiCA (EU 2023/1114)", status: "transition", accounting: "IFRS / Fair value", filter: "eu" },
-  { jurisdiction: "European Union", regulation: "TFR Travel Rule (EU 2023/1113)", status: "active", accounting: "IFRS", filter: "eu" },
-  { jurisdiction: "European Union", regulation: "PSD2 / PSD3 & PSR", status: "transition", accounting: "IFRS", filter: "eu" },
-  { jurisdiction: "European Union", regulation: "Digital Euro Roadmap", status: "roadmap", accounting: "N/A", filter: "eu" },
-  { jurisdiction: "European Union", regulation: "DAC8 Tax Reporting (CARF)", status: "active", accounting: "IFRS / Tax", filter: "eu" },
-  { jurisdiction: "United Kingdom", regulation: "FCA Cryptoasset Regime", status: "active", accounting: "UK GAAP / IFRS", filter: "uk" },
-  { jurisdiction: "United Kingdom", regulation: "FSMA", status: "active", accounting: "UK GAAP", filter: "uk" },
-  { jurisdiction: "United Kingdom", regulation: "UK Travel Rule", status: "active", accounting: "UK GAAP / IFRS", filter: "uk" },
-  { jurisdiction: "United States", regulation: "FinCEN BSA / AML", status: "active", accounting: "US GAAP (ASU 2023-08)", filter: "us" },
-  { jurisdiction: "United States", regulation: "FinCEN Travel Rule", status: "active", accounting: "US GAAP", filter: "us" },
-  { jurisdiction: "United States", regulation: "SEC / CFTC Oversight", status: "active", accounting: "US GAAP", filter: "us" },
-  { jurisdiction: "Kosovo", regulation: "Law No. 08/L-295 on Crypto-Assets", status: "active", accounting: "IFRS / Local GAAP", filter: "xk" },
-  { jurisdiction: "Kosovo", regulation: "CBK Licensing Regulation (29 Aug 2025)", status: "active", accounting: "IFRS", filter: "xk" },
-  { jurisdiction: "Kosovo", regulation: "CBK Travel Rule Regulation (25 Nov 2025)", status: "active", accounting: "IFRS", filter: "xk" },
-  { jurisdiction: "Albania", regulation: "ATK Audit Trail Requirements", status: "active", accounting: "IFRS / Local GAAP", filter: "xk" },
+  {
+    jurisdiction: "European Union",
+    regulation: "MiCA (EU 2023/1114)",
+    status: "active",
+    accounting: "IFRS / Fair value",
+    filter: "eu",
+  },
+  {
+    jurisdiction: "European Union",
+    regulation: "TFR Travel Rule (EU 2023/1113)",
+    status: "active",
+    accounting: "IFRS",
+    filter: "eu",
+  },
+  {
+    jurisdiction: "European Union",
+    regulation: "PSD2 / PSD3 & PSR",
+    status: "transition",
+    accounting: "IFRS",
+    filter: "eu",
+  },
+  {
+    jurisdiction: "European Union",
+    regulation: "Digital Euro Roadmap",
+    status: "roadmap",
+    accounting: "N/A",
+    filter: "eu",
+  },
+  {
+    jurisdiction: "European Union",
+    regulation: "DAC8 Tax Reporting (CARF)",
+    status: "active",
+    accounting: "IFRS / Tax",
+    filter: "eu",
+  },
+  {
+    jurisdiction: "United Kingdom",
+    regulation: "FCA Cryptoasset Regime",
+    status: "active",
+    accounting: "UK GAAP / IFRS",
+    filter: "uk",
+  },
+  {
+    jurisdiction: "United Kingdom",
+    regulation: "FSMA",
+    status: "active",
+    accounting: "UK GAAP",
+    filter: "uk",
+  },
+  {
+    jurisdiction: "United Kingdom",
+    regulation: "UK Travel Rule",
+    status: "active",
+    accounting: "UK GAAP / IFRS",
+    filter: "uk",
+  },
+  {
+    jurisdiction: "United States",
+    regulation: "FinCEN BSA / AML",
+    status: "active",
+    accounting: "US GAAP (ASU 2023-08)",
+    filter: "us",
+  },
+  {
+    jurisdiction: "United States",
+    regulation: "FinCEN Travel Rule",
+    status: "active",
+    accounting: "US GAAP",
+    filter: "us",
+  },
+  {
+    jurisdiction: "United States",
+    regulation: "SEC / CFTC Oversight",
+    status: "active",
+    accounting: "US GAAP",
+    filter: "us",
+  },
+  {
+    jurisdiction: "Kosovo",
+    regulation: "Law No. 08/L-295 on Crypto-Assets",
+    status: "active",
+    accounting: "IFRS / Local GAAP",
+    filter: "xk",
+  },
+  {
+    jurisdiction: "Kosovo",
+    regulation: "CBK Licensing Regulation (29 Aug 2025)",
+    status: "active",
+    accounting: "IFRS",
+    filter: "xk",
+  },
+  {
+    jurisdiction: "Kosovo",
+    regulation: "CBK Travel Rule Regulation (25 Nov 2025)",
+    status: "active",
+    accounting: "IFRS",
+    filter: "xk",
+  },
+  {
+    jurisdiction: "Albania",
+    regulation: "Crypto-asset framework (MiCA-aligned bill, verify status)",
+    status: "transition",
+    accounting: "IFRS / Local GAAP",
+    filter: "xk",
+  },
 ] as const;
 
 const en = {
@@ -83,7 +173,8 @@ const en = {
   badge_ethers: "Ethers.js v6",
   eb_section: "01 · EuroBridge Lab",
   eb_title: "Regulated Payments, Travel Rule & IFRS Accounting",
-  eb_subtitle: "Implements EU Regulation 2023/1113 (TFR), CBK Regulation of 25 Nov 2025, and IFRS international accounting.",
+  eb_subtitle:
+    "Implements EU Regulation 2023/1113 (TFR), CBK Regulation of 25 Nov 2025, and IFRS international accounting.",
   eb_kyc_title: "KYC Whitelist & Counterparty Selector",
   eb_kyc_desc: "Choose a verified entity or a high-risk wallet to test the compliance engine.",
   eb_originator: "Originator (Off-Chain)",
@@ -102,12 +193,15 @@ const en = {
   eb_execute_live: "Execute on Sepolia & Generate Accounting",
   eb_processing: "Processing…",
   eb_smurfing: "Simulate Smurfing / Structuring (€9,900)",
-  eb_edd: "Enhanced Due Diligence (EDD) — Additional verification required for amounts ≥ €10,000.",
+  eb_edd:
+    "Enhanced Due Diligence (EDD) — Additional verification for amounts ≥ €10,000 (simplified lab rule: real EDD is risk-based).",
   edd_title: "EDD Warning",
   aml_block_title: "AML BLOCK — Payment Rejected",
-  aml_block_body: "The selected wallet is unlisted or linked to suspicious activity. Under TFR Regulation 2023/1113 and the CBK AML/CFT scheme, this payment is blocked before execution.",
+  aml_block_body:
+    "The selected wallet is unlisted or linked to suspicious activity. Under TFR Regulation 2023/1113 and the CBK AML/CFT scheme, this payment is blocked before execution.",
   aml_smurf_title: "RED FLAG — Structuring / Threshold Evasion",
-  aml_smurf_body: "Detected: €9,900 is below the €10,000 reporting threshold but inside the suspicious 95%–99% interval. A Suspicious Activity Report has been generated for the FIU.",
+  aml_smurf_body:
+    "Flagged: €9,900 sits just under the €10,000 lab threshold (possible structuring). In a real firm the compliance officer reviews this and decides whether to file a suspicious activity report with the FIU.",
   aml_smurf_sar: "SAR Report Generated — Ref:",
   eb_clear: "No compliance exceptions detected for the current payment.",
   eb_ifrs_title: "02 · Accounting & Proof",
@@ -139,16 +233,19 @@ const en = {
   eb_simulation: "Simulation",
   eb_sepolia: "Sepolia",
   eb_live_required: "Connect MetaMask and enter a deployed contract address before live execution.",
-  eb_live_error: "The Sepolia transaction could not be completed. Check the contract, wallet and testnet balance.",
+  eb_live_error:
+    "The Sepolia transaction could not be completed. Check the contract, wallet and testnet balance.",
   eb_sim_success: "Payment simulated and accounting proof generated.",
   eb_live_success: "Sepolia transaction confirmed and accounting proof generated.",
   eb_verified: "KYC Verified",
   eb_unverified: "High Risk",
   rwa_section: "03 · Real-World Asset Tokenization (ERC-3643)",
-  rwa_subtitle: "How real-world assets are wrapped in a legal SPV and issued as permissioned tokens.",
+  rwa_subtitle:
+    "How real-world assets are wrapped in a legal SPV and issued as permissioned tokens.",
   rwa_asset_title: "Select a Real-World Asset to Tokenize",
   rwa_spv_title: "Legal Structure: SPV (Special Purpose Vehicle)",
-  rwa_spv_desc: "The asset is transferred into a bankruptcy-remote SPV. The ERC-3643 token represents secured rights over the asset.",
+  rwa_spv_desc:
+    "The asset is transferred into a bankruptcy-remote SPV. The ERC-3643 token represents secured rights over the asset.",
   rwa_step1: "Real-World Asset",
   rwa_step2: "Legal SPV (Bankruptcy-Remote)",
   rwa_step3: "ERC-3643 Tokenization",
@@ -161,15 +258,20 @@ const en = {
   rwa_result: "Test Result",
   rwa_result_hint: "Choose a transfer scenario to inspect the compliance outcome.",
   rwa_erc20_label: "ERC-20 Transfer",
-  rwa_erc20_pass: "Transfer passes with no identity check — no identity barrier. Regulatory risk for securities.",
+  rwa_erc20_pass:
+    "Transfer passes with no identity check — no identity barrier. Regulatory risk for securities.",
   rwa_erc3643_blocked_label: "ERC-3643 Blocked",
-  rwa_erc3643_block: "Transfer blocked: the recipient is not on the ONCHAINID identity whitelist. Rejected at the contract layer.",
+  rwa_erc3643_block:
+    "Transfer blocked: the recipient is not on the ONCHAINID identity whitelist. Rejected at the contract layer.",
   rwa_erc3643_allowed_label: "ERC-3643 Allowed",
-  rwa_try_erc3643_ok: "Transfer allowed: the recipient is verified on the ONCHAINID identity whitelist.",
+  rwa_try_erc3643_ok:
+    "Transfer allowed: the recipient is verified on the ONCHAINID identity whitelist.",
   defi_section: "04 · DeFi Risk & Treasury Lab",
-  defi_subtitle: "Interactive AMM (x·y=k) simulator and Health Factor calculator for collateralized borrowing positions.",
+  defi_subtitle:
+    "Interactive AMM (x·y=k) simulator and Health Factor calculator for collateralized borrowing positions.",
   defi_amm_title: "AMM Simulator — Constant Product (x·y = k)",
-  defi_amm_desc: "Adjust pool reserves and execute test swaps to inspect output, price impact and LP fees.",
+  defi_amm_desc:
+    "Adjust pool reserves and execute test swaps to inspect output, price impact and LP fees.",
   defi_reserve_eth: "ETH Reserve",
   defi_reserve_eurc: "EURC Reserve",
   defi_swap_in: "Swap Amount (EURC → ETH)",
@@ -183,7 +285,8 @@ const en = {
   defi_eth_reserve_ratio: "ETH Reserve",
   defi_eurc_reserve_ratio: "EURC Reserve",
   defi_lend_title: "Health Factor Calculator (Lending)",
-  defi_lend_desc: "Adjust collateral, LTV and borrowed stablecoins to visualize Health Factor in real time.",
+  defi_lend_desc:
+    "Adjust collateral, LTV and borrowed stablecoins to visualize Health Factor in real time.",
   defi_collateral: "Collateral Value (ETH)",
   defi_ltv: "LTV Ratio (%)",
   defi_borrowed: "Borrowed Stablecoins (EURC)",
@@ -212,8 +315,10 @@ const en = {
   reg_status_transition: "Transition",
   reg_status_roadmap: "Roadmap",
   reg_rows: "frameworks",
-  footer_line: "AQUILYNX L.L.C. — Software Studio · Tech Academy · Security & Web3 Labs, Prishtina, Kosovo",
-  footer_note: "Educational compliance demonstration platform. No real transactions in simulation mode.",
+  footer_line:
+    "AQUILYNX — Software Studio · Tech Academy · Security & Web3 Labs, Prishtina, Kosovo",
+  footer_note:
+    "Educational compliance demonstration platform. No real transactions in simulation mode.",
 } as const;
 
 const sq: Record<keyof typeof en, string> = {
@@ -229,7 +334,8 @@ const sq: Record<keyof typeof en, string> = {
   wallet_live: "Sepolia e Lidhur",
   wallet_ready: "Gati për MetaMask",
   wallet_unavailable: "MetaMask nuk u detektua. Modaliteti i simulimit mbetet i disponueshëm.",
-  wallet_failed: "Lidhja e portofolit nuk u përfundua. Mund të vazhdoni në modalitetin e simulimit.",
+  wallet_failed:
+    "Lidhja e portofolit nuk u përfundua. Mund të vazhdoni në modalitetin e simulimit.",
   badge_mica: "MiCA 2023/1114",
   badge_tfr: "TFR 2023/1113",
   badge_cbk: "CBK Reg 2025",
@@ -238,9 +344,11 @@ const sq: Record<keyof typeof en, string> = {
   badge_ethers: "Ethers.js v6",
   eb_section: "01 · Lab-Oratori EuroBridge",
   eb_title: "Pagesa të Rregulluara, Travel Rule & Kontabiliteti IFRS",
-  eb_subtitle: "Zbaton Rregulloren e BE-së 2023/1113 (TFR), Rregulloren e BQK-së të 25 Nëntorit 2025 dhe kontabilitetin ndërkombëtar IFRS.",
+  eb_subtitle:
+    "Zbaton Rregulloren e BE-së 2023/1113 (TFR), Rregulloren e BQK-së të 25 Nëntorit 2025 dhe kontabilitetin ndërkombëtar IFRS.",
   eb_kyc_title: "Lista e Bardhë KYC & Zgjedhësi i Kundërshtarit",
-  eb_kyc_desc: "Zgjidh një entitet të verifikuar ose një portofol me rrezik të lartë për të testuar motorin e compliance.",
+  eb_kyc_desc:
+    "Zgjidh një entitet të verifikuar ose një portofol me rrezik të lartë për të testuar motorin e compliance.",
   eb_originator: "Dërguesi (Originator — Off-Chain)",
   eb_invoice: "Numri i Faturës (Invoice ID)",
   eb_beneficiary: "Furnitori (Kontrolli KYC / Whitelist)",
@@ -257,19 +365,23 @@ const sq: Record<keyof typeof en, string> = {
   eb_execute_live: "Ekzekuto në Sepolia & Gjenero Kontabilitetin",
   eb_processing: "Duke u procesuar…",
   eb_smurfing: "Simulo Smurfing / Structuring (€9,900)",
-  eb_edd: "Enhanced Due Diligence (EDD) — Kërkohet verifikim i shtuar për shuma ≥ €10,000.",
+  eb_edd:
+    "Enhanced Due Diligence (EDD) — Kërkohet verifikim i shtuar për shuma ≥ €10,000 (rregull i thjeshtuar për labin: EDD i vërtetë bazohet në rrezik).",
   edd_title: "Paralajmërim EDD",
   aml_block_title: "BLLOKIM AML — Pagesa e Refuzuar",
-  aml_block_body: "Portofoli i zgjedhur është i palistuar ose i lidhur me aktivitete të dyshimta. Sipas TFR 2023/1113 dhe skemës AML/CFT të BQK-së, pagesa bllokohet para ekzekutimit.",
+  aml_block_body:
+    "Portofoli i zgjedhur është i palistuar ose i lidhur me aktivitete të dyshimta. Sipas TFR 2023/1113 dhe skemës AML/CFT të BQK-së, pagesa bllokohet para ekzekutimit.",
   aml_smurf_title: "RED FLAG — Structuring / Threshold Evasion",
-  aml_smurf_body: "U detektua: €9,900 është nën pragun €10,000, por brenda intervalit të dyshimtë 95%–99%. Një raport SAR u gjenerua automatikisht për FIU-në.",
+  aml_smurf_body:
+    "Shënuar: €9,900 është pak nën pragun €10,000 të labit (mundësi strukturimi). Në një kompani reale, oficeri i pajtueshmërisë e shqyrton dhe vendos nëse do të dorëzojë raport dyshimi te FIU-ja.",
   aml_smurf_sar: "Raporti SAR u gjenerua — Ref:",
   eb_clear: "Nuk u gjetën përjashtime compliance për pagesën aktuale.",
   eb_ifrs_title: "02 · Kontabiliteti & Prova",
   eb_export_csv: "Eksporto CSV",
   eb_export_json: "Eksporto JSON",
   eb_print: "Printo / Ruaj PDF",
-  eb_empty_state: "Ekzekutoni një pagesë për të gjeneruar regjistrimin Debi/Kredi dhe provën kriptografike.",
+  eb_empty_state:
+    "Ekzekutoni një pagesë për të gjeneruar regjistrimin Debi/Kredi dhe provën kriptografike.",
   eb_journal_title: "Regjistrimi Kontabël Automatik (IFRS)",
   eb_account: "Llogaria",
   eb_account_name: "Emri",
@@ -294,7 +406,8 @@ const sq: Record<keyof typeof en, string> = {
   eb_simulation: "Simulim",
   eb_sepolia: "Sepolia",
   eb_live_required: "Lidh MetaMask dhe jep adresën e kontratës së vendosur para ekzekutimit live.",
-  eb_live_error: "Transaksioni në Sepolia nuk u përfundua. Kontrollo kontratën, portofolin dhe bilancin testnet.",
+  eb_live_error:
+    "Transaksioni në Sepolia nuk u përfundua. Kontrollo kontratën, portofolin dhe bilancin testnet.",
   eb_sim_success: "Pagesa u simulua dhe prova kontabël u gjenerua.",
   eb_live_success: "Transaksioni në Sepolia u konfirmua dhe prova kontabël u gjenerua.",
   eb_verified: "KYC i Verifikuar",
@@ -303,7 +416,8 @@ const sq: Record<keyof typeof en, string> = {
   rwa_subtitle: "Si asetet reale mbështillen në një SPV ligjor dhe emitohen si tokena me leje.",
   rwa_asset_title: "Zgjidh Asetin Real për Tokenizim",
   rwa_spv_title: "Struktura Ligjore: SPV (Special Purpose Vehicle)",
-  rwa_spv_desc: "Aseti transferohet në një SPV bankruptcy-remote. Tokeni ERC-3643 përfaqëson të drejta të garantuara mbi asetin.",
+  rwa_spv_desc:
+    "Aseti transferohet në një SPV bankruptcy-remote. Tokeni ERC-3643 përfaqëson të drejta të garantuara mbi asetin.",
   rwa_step1: "Aseti Real",
   rwa_step2: "SPV Ligjor (Bankruptcy-Remote)",
   rwa_step3: "Tokenizim ERC-3643",
@@ -316,15 +430,19 @@ const sq: Record<keyof typeof en, string> = {
   rwa_result: "Rezultati i Testit",
   rwa_result_hint: "Zgjidh një skenar transferimi për të parë rezultatin e compliance.",
   rwa_erc20_label: "Transferim ERC-20",
-  rwa_erc20_pass: "Transferimi kalon pa kontroll identiteti — asnjë barrierë identiteti. Rrezik regulator për asete sigurie.",
+  rwa_erc20_pass:
+    "Transferimi kalon pa kontroll identiteti — asnjë barrierë identiteti. Rrezik regulator për asete sigurie.",
   rwa_erc3643_blocked_label: "ERC-3643 i Bllokuar",
-  rwa_erc3643_block: "Transferimi u bllokua: marrësi nuk është në whitelist-in e identitetit ONCHAINID. Refuzohet në layer-in e kontratës.",
+  rwa_erc3643_block:
+    "Transferimi u bllokua: marrësi nuk është në whitelist-in e identitetit ONCHAINID. Refuzohet në layer-in e kontratës.",
   rwa_erc3643_allowed_label: "ERC-3643 i Lejuar",
   rwa_try_erc3643_ok: "Transferimi lejohet: marrësi është i verifikuar në whitelist-in ONCHAINID.",
   defi_section: "04 · DeFi Risk & Treasury Lab",
-  defi_subtitle: "Simulator interaktiv i AMM (x·y=k) dhe kalkulator i Health Factor për pozicionet e huamarrjes me kolateral.",
+  defi_subtitle:
+    "Simulator interaktiv i AMM (x·y=k) dhe kalkulator i Health Factor për pozicionet e huamarrjes me kolateral.",
   defi_amm_title: "Simulator AMM — Constant Product (x·y = k)",
-  defi_amm_desc: "Rregullo rezervat e pishinës dhe ekzekuto swap-et për të parë output-in, price impact dhe LP fees.",
+  defi_amm_desc:
+    "Rregullo rezervat e pishinës dhe ekzekuto swap-et për të parë output-in, price impact dhe LP fees.",
   defi_reserve_eth: "Rezerva ETH",
   defi_reserve_eurc: "Rezerva EURC",
   defi_swap_in: "Shuma për Swap (EURC → ETH)",
@@ -338,7 +456,8 @@ const sq: Record<keyof typeof en, string> = {
   defi_eth_reserve_ratio: "Rezerva ETH",
   defi_eurc_reserve_ratio: "Rezerva EURC",
   defi_lend_title: "Kalkulatori i Health Factor (Lending)",
-  defi_lend_desc: "Rregullo kolateralin, LTV-në dhe stablecoins e huazuara për të vizualizuar Health Factor në kohë reale.",
+  defi_lend_desc:
+    "Rregullo kolateralin, LTV-në dhe stablecoins e huazuara për të vizualizuar Health Factor në kohë reale.",
   defi_collateral: "Vlera e Kolateralit (ETH)",
   defi_ltv: "LTV Ratio (%)",
   defi_borrowed: "Stablecoins të Huazuara (EURC)",
@@ -367,8 +486,10 @@ const sq: Record<keyof typeof en, string> = {
   reg_status_transition: "Tranzicion",
   reg_status_roadmap: "Roadmap",
   reg_rows: "kuadre",
-  footer_line: "AQUILYNX L.L.C. — Software Studio · Tech Academy · Security & Web3 Labs, Prishtinë, Kosovë",
-  footer_note: "Platformë edukative për demonstrime compliance. Asnjë transaksion real në modalitetin e simulimit.",
+  footer_line:
+    "AQUILYNX — Software Studio · Tech Academy · Security & Web3 Labs, Prishtinë, Kosovë",
+  footer_note:
+    "Platformë edukative për demonstrime compliance. Asnjë transaksion real në modalitetin e simulimit.",
 };
 
 export const translations: Record<Language, Record<string, string>> = { en, sq };

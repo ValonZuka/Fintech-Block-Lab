@@ -23,12 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  KYC_ENTITIES,
-  translate,
-  type Language,
-  type RecipientKey,
-} from "@/lib/lab-data";
+import { KYC_ENTITIES, translate, type Language, type RecipientKey } from "@/lib/lab-data";
 import {
   computeTravelRuleHash,
   createJournal,
@@ -166,7 +161,14 @@ export function EuroBridgeLab({
         eyebrow={t("eb_section")}
         title="eb_title"
         subtitle="eb_subtitle"
-        badges={["badge_mica", "badge_tfr", "badge_cbk", "badge_ifrs", "badge_solidity", "badge_ethers"]}
+        badges={[
+          "badge_mica",
+          "badge_tfr",
+          "badge_cbk",
+          "badge_ifrs",
+          "badge_solidity",
+          "badge_ethers",
+        ]}
       />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
@@ -249,7 +251,8 @@ export function EuroBridgeLab({
                   const item = KYC_ENTITIES[key];
                   return (
                     <SelectItem key={key} value={key} className="text-xs">
-                      {item.name} ({item.country} · {item.vat} · {item.status === "verified" ? t("eb_verified") : t("eb_unverified")})
+                      {item.name} ({item.country} · {item.vat} ·{" "}
+                      {item.status === "verified" ? t("eb_verified") : t("eb_unverified")})
                     </SelectItem>
                   );
                 })}
@@ -321,12 +324,18 @@ export function EuroBridgeLab({
           ) : null}
 
           {error ? (
-            <div role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+            <div
+              role="alert"
+              className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive"
+            >
               {error}
             </div>
           ) : null}
           {notice ? (
-            <div role="status" className="flex items-center gap-2 rounded-md border border-success/30 bg-success/10 p-3 text-xs text-success">
+            <div
+              role="status"
+              className="flex items-center gap-2 rounded-md border border-success/30 bg-success/10 p-3 text-xs text-success"
+            >
               <CheckCircle2 className="h-4 w-4" />
               {notice}
             </div>
@@ -423,7 +432,9 @@ export function EuroBridgeLab({
                     <tbody>
                       {latestEntry.journal.map((line) => (
                         <tr key={line.account} className="border-b last:border-0">
-                          <td className="financial-number px-3 py-2.5 text-primary">{line.account}</td>
+                          <td className="financial-number px-3 py-2.5 text-primary">
+                            {line.account}
+                          </td>
                           <td className="px-3 py-2.5 text-muted-foreground">{line.name}</td>
                           <td className="financial-number px-3 py-2.5 text-right">{line.debit}</td>
                           <td className="financial-number px-3 py-2.5 text-right">{line.credit}</td>

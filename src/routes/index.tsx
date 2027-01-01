@@ -8,16 +8,12 @@ import { RegulatoryMatrix } from "@/components/lab/RegulatoryMatrix";
 import { RwaLab } from "@/components/lab/RwaLab";
 import { translate, type Language, type TabId } from "@/lib/lab-data";
 import type { AuditEntry } from "@/lib/lab-logic";
-import {
-  connectSepoliaWallet,
-  WalletUnavailableError,
-  type WalletConnection,
-} from "@/lib/web3";
+import { connectSepoliaWallet, WalletUnavailableError, type WalletConnection } from "@/lib/web3";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AQUILYNX — Institutional FinTech & Blockchain Lab" },
+      { title: "AQUILYNX • Institutional FinTech & Blockchain Lab" },
       {
         name: "description",
         content:
@@ -25,7 +21,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "AQUILYNX — Institutional FinTech & Blockchain Lab",
+        content: "AQUILYNX • Institutional FinTech & Blockchain Lab",
       },
       {
         property: "og:description",
@@ -96,11 +92,7 @@ function Index() {
         {activeTab === "defi" ? <DefiLab language={language} /> : null}
 
         {activeTab === "regmatrix" ? (
-          <RegulatoryMatrix
-            language={language}
-            filter={regFilter}
-            onFilterChange={setRegFilter}
-          />
+          <RegulatoryMatrix language={language} filter={regFilter} onFilterChange={setRegFilter} />
         ) : null}
       </main>
     </div>

@@ -81,12 +81,27 @@ export function DefiLab({ language }: { language: Language }) {
           </div>
 
           <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <NumberField id="ammEth" label={t("defi_reserve_eth")} value={ethReserve} onChange={setEthReserve} />
-            <NumberField id="ammEurc" label={t("defi_reserve_eurc")} value={eurcReserve} onChange={setEurcReserve} />
+            <NumberField
+              id="ammEth"
+              label={t("defi_reserve_eth")}
+              value={ethReserve}
+              onChange={setEthReserve}
+            />
+            <NumberField
+              id="ammEurc"
+              label={t("defi_reserve_eurc")}
+              value={eurcReserve}
+              onChange={setEurcReserve}
+            />
           </div>
 
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <NumberField id="swapIn" label={t("defi_swap_in")} value={swapIn} onChange={setSwapIn} />
+            <NumberField
+              id="swapIn"
+              label={t("defi_swap_in")}
+              value={swapIn}
+              onChange={setSwapIn}
+            />
             <div className="flex items-end">
               <Button type="button" onClick={runSwap} className="h-10 w-full rounded-md text-xs">
                 <ArrowRightLeft />
@@ -97,10 +112,24 @@ export function DefiLab({ language }: { language: Language }) {
 
           <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border">
             <Metric label={t("defi_spot_price")} value={spot.toFixed(2)} />
-            <Metric label={t("defi_new_k")} value={k.toLocaleString("en-US", { maximumFractionDigits: 0 })} />
-            <Metric label={t("defi_swap_out")} value={swapResult ? swapResult.outputEth.toFixed(6) : "0"} accent="success" />
-            <Metric label={t("defi_price_impact")} value={swapResult ? `${swapResult.priceImpact.toFixed(2)}%` : "0%"} accent="warning" />
-            <Metric label={t("defi_lp_fee")} value={swapResult ? swapResult.feeAmount.toFixed(4) : "0"} />
+            <Metric
+              label={t("defi_new_k")}
+              value={k.toLocaleString("en-US", { maximumFractionDigits: 0 })}
+            />
+            <Metric
+              label={t("defi_swap_out")}
+              value={swapResult ? swapResult.outputEth.toFixed(6) : "0"}
+              accent="success"
+            />
+            <Metric
+              label={t("defi_price_impact")}
+              value={swapResult ? `${swapResult.priceImpact.toFixed(2)}%` : "0%"}
+              accent="warning"
+            />
+            <Metric
+              label={t("defi_lp_fee")}
+              value={swapResult ? swapResult.feeAmount.toFixed(4) : "0"}
+            />
           </div>
 
           <div className="mt-5 rounded-lg border bg-elevated/60 p-4">
@@ -130,9 +159,19 @@ export function DefiLab({ language }: { language: Language }) {
           </div>
 
           <div className="mt-5 grid gap-4">
-            <NumberField id="hfCollateral" label={t("defi_collateral")} value={collateral} onChange={setCollateral} />
+            <NumberField
+              id="hfCollateral"
+              label={t("defi_collateral")}
+              value={collateral}
+              onChange={setCollateral}
+            />
             <NumberField id="hfLtv" label={t("defi_ltv")} value={ltv} onChange={setLtv} />
-            <NumberField id="hfBorrowed" label={t("defi_borrowed")} value={borrowed} onChange={setBorrowed} />
+            <NumberField
+              id="hfBorrowed"
+              label={t("defi_borrowed")}
+              value={borrowed}
+              onChange={setBorrowed}
+            />
           </div>
 
           <HealthGauge language={language} value={health.value} status={health.status} />
@@ -160,7 +199,13 @@ export function DefiLab({ language }: { language: Language }) {
                 <TrendingDown />
                 {t("defi_stress_ust")}
               </Button>
-              <Button type="button" variant="secondary" size="sm" onClick={reset} className="h-8 text-[11px]">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={reset}
+                className="h-8 text-[11px]"
+              >
                 <RotateCcw />
                 {t("defi_stress_reset")}
               </Button>
@@ -199,14 +244,26 @@ function NumberField({
   );
 }
 
-function Metric({ label, value, accent }: { label: string; value: string; accent?: "success" | "warning" }) {
+function Metric({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: string;
+  accent?: "success" | "warning";
+}) {
   return (
     <div className="bg-elevated/70 p-3">
       <div className="text-[10px] leading-relaxed text-muted-foreground">{label}</div>
       <div
         className={cn(
           "financial-number mt-1 text-sm",
-          accent === "success" ? "text-success" : accent === "warning" ? "text-warning" : "text-primary",
+          accent === "success"
+            ? "text-success"
+            : accent === "warning"
+              ? "text-warning"
+              : "text-primary",
         )}
       >
         {value}
@@ -229,12 +286,27 @@ function ReserveBar({ label, percent }: { label: string; percent: number }) {
   );
 }
 
-function HealthGauge({ language, value, status }: { language: Language; value: number; status: HealthStatus }) {
+function HealthGauge({
+  language,
+  value,
+  status,
+}: {
+  language: Language;
+  value: number;
+  status: HealthStatus;
+}) {
   const t = (key: string) => translate(language, key);
   const percent = Math.min(Math.max((value / 2) * 100, 0), 100);
-  const statusLabel = status === "safe" ? t("defi_hf_safe") : status === "warning" ? t("defi_hf_warn") : t("defi_hf_liq");
-  const statusColor = status === "safe" ? "text-success" : status === "warning" ? "text-warning" : "text-destructive";
-  const barColor = status === "safe" ? "bg-success" : status === "warning" ? "bg-warning" : "bg-destructive";
+  const statusLabel =
+    status === "safe"
+      ? t("defi_hf_safe")
+      : status === "warning"
+        ? t("defi_hf_warn")
+        : t("defi_hf_liq");
+  const statusColor =
+    status === "safe" ? "text-success" : status === "warning" ? "text-warning" : "text-destructive";
+  const barColor =
+    status === "safe" ? "bg-success" : status === "warning" ? "bg-warning" : "bg-destructive";
 
   return (
     <div className="mt-5 rounded-lg border bg-elevated/60 p-4">
@@ -245,7 +317,12 @@ function HealthGauge({ language, value, status }: { language: Language; value: n
             {value.toFixed(2)}
           </div>
         </div>
-        <span className={cn("rounded-full border bg-card px-2.5 py-1 text-[10px] font-semibold", statusColor)}>
+        <span
+          className={cn(
+            "rounded-full border bg-card px-2.5 py-1 text-[10px] font-semibold",
+            statusColor,
+          )}
+        >
           {statusLabel}
         </span>
       </div>

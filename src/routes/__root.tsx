@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AQUILYNX — Institutional FinTech & Blockchain Lab" },
+      { title: "AQUILYNX • Institutional FinTech & Blockchain Lab" },
       {
         name: "description",
         content: "Programmable Finance, Institutional Precision.",
@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "AQUILYNX" },
       {
         property: "og:title",
-        content: "AQUILYNX — Institutional FinTech & Blockchain Lab",
+        content: "AQUILYNX • Institutional FinTech & Blockchain Lab",
       },
       {
         property: "og:description",

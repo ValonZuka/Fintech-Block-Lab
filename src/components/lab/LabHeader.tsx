@@ -42,7 +42,7 @@ export function LabHeader({
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <img
-            src="/public/favicon.png"
+            src="/favicon.png"
             alt="AQUILYNX"
             width={40}
             height={40}

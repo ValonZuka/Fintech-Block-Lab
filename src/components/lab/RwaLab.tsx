@@ -63,7 +63,9 @@ export function RwaLab({ language }: { language: Language }) {
 
           <div className="mt-5 rounded-lg border bg-elevated/60 p-4">
             <h3 className="text-sm font-semibold text-primary">{t("rwa_spv_title")}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("rwa_spv_desc")}</p>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              {t("rwa_spv_desc")}
+            </p>
             <div className="mt-5 space-y-0">
               {steps.map((step, index) => {
                 const Icon = step.icon;
@@ -151,7 +153,13 @@ export function RwaLab({ language }: { language: Language }) {
   );
 }
 
-function TransferResult({ scenario, language }: { scenario: TransferScenario; language: Language }) {
+function TransferResult({
+  scenario,
+  language,
+}: {
+  scenario: TransferScenario;
+  language: Language;
+}) {
   const t = (key: string) => translate(language, key);
   const config = {
     erc20: {
@@ -183,7 +191,11 @@ function TransferResult({ scenario, language }: { scenario: TransferScenario; la
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{config.body}</p>
       <div className="financial-number mt-4 border-t pt-3 text-[10px] text-muted-foreground">
-        {scenario === "erc20" ? "TRANSFER / NO IDENTITY GATE" : scenario === "blocked" ? "TRANSFER / REJECTED" : "TRANSFER / VERIFIED"}
+        {scenario === "erc20"
+          ? "TRANSFER / NO IDENTITY GATE"
+          : scenario === "blocked"
+            ? "TRANSFER / REJECTED"
+            : "TRANSFER / VERIFIED"}
       </div>
     </div>
   );

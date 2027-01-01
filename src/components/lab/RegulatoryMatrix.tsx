@@ -22,7 +22,8 @@ export function RegulatoryMatrix({
   onFilterChange: (filter: string) => void;
 }) {
   const t = (key: string) => translate(language, key);
-  const rows = filter === "all" ? REGULATORY_DATA : REGULATORY_DATA.filter((row) => row.filter === filter);
+  const rows =
+    filter === "all" ? REGULATORY_DATA : REGULATORY_DATA.filter((row) => row.filter === filter);
 
   return (
     <div className="lab-enter space-y-6">
@@ -79,8 +80,13 @@ export function RegulatoryMatrix({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={`${row.jurisdiction}-${row.regulation}`} className="border-b last:border-0 hover:bg-elevated/40">
-                  <td className="financial-number px-4 py-3 text-muted-foreground">{row.jurisdiction}</td>
+                <tr
+                  key={`${row.jurisdiction}-${row.regulation}`}
+                  className="border-b last:border-0 hover:bg-elevated/40"
+                >
+                  <td className="financial-number px-4 py-3 text-muted-foreground">
+                    {row.jurisdiction}
+                  </td>
                   <td className="px-4 py-3 font-medium">{row.regulation}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={row.status} language={language} />
@@ -110,7 +116,12 @@ function StatusBadge({ status, language }: { status: string; language: Language 
         ? "border-warning/30 bg-warning/10 text-warning"
         : "border-input bg-muted text-muted-foreground";
   return (
-    <span className={cn("inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold", className)}>
+    <span
+      className={cn(
+        "inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold",
+        className,
+      )}
+    >
       {t(`reg_status_${status}`)}
     </span>
   );

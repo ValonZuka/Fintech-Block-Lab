@@ -46,7 +46,7 @@ function executeCompliantPayment(
 
 | Regime | Where | What the platform implements |
 |---|---|---|
-| EU MiCA (EU 2023/1114) | EU | EMT vs ART classification, transition ends **1 July 2026** |
+| EU MiCA (EU 2023/1114) | EU | EMT vs ART classification, transition ended **1 July 2026** (fully in force) |
 | EU TFR / BE 2023/1113 | EU + CBK | Travel Rule data-package hash requirement |
 | CBK Reg 2025 (Kosovo) | Kosovo | Licensing, Travel Rule Reg (25 Nov 2025), AML/CFT |
 | Kosovo Law No. 08/L-295 | Kosovo | Crypto-assets legal definition |

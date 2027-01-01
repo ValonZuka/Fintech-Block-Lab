@@ -40,17 +40,38 @@ export function evaluateAml(
   return { kind: "clear", reason: "none" };
 }
 
-export function createJournal(amount: number): JournalLine[] {
-  return [
-    { account: "4010", name: "Accounts Payable", debit: amount.toFixed(2), credit: "0.00" },
-    { account: "6270", name: "Network / Gas Fees", debit: "0.00", credit: amount.toFixed(2) },
-    { account: "1050", name: "Digital Assets / Stablecoins EURC", debit: "0.00", credit: "0.00" },
+const toCents = (value: number) => Math.round(value * 100);
+const fromCents = (cents: number) => (cents / 100).toFixed(2);
+
+/**
+ * Simplified lab journal (not an IFRS-compliant treatment): paying a supplier in stablecoin
+ * debits Accounts Payable and credits the digital-asset account. Network fees, when known,
+ * are a separate expense paid from the same account.
+ */
+export function createJournal(amount: number, gasFeeEur = 0): JournalLine[] {
+  const payment = toCents(amount);
+  const fee = toCents(gasFeeEur);
+  const asset = "Digital Assets / Stablecoins EURC";
+  const lines: JournalLine[] = [
+    { account: "4010", name: "Accounts Payable", debit: fromCents(payment), credit: "0.00" },
+    { account: "1050", name: asset, debit: "0.00", credit: fromCents(payment) },
   ];
+  if (fee > 0) {
+    lines.push(
+      { account: "6270", name: "Network / Gas Fees", debit: fromCents(fee), credit: "0.00" },
+      { account: "1050", name: asset, debit: "0.00", credit: fromCents(fee) },
+    );
+  }
+  return lines;
 }
 
 export function journalIsBalanced(journal: JournalLine[]): boolean {
-  const totalDebit = journal.reduce((sum, line) => sum + Number.parseFloat(line.debit), 0);
-  const totalCredit = journal.reduce((sum, line) => sum + Number.parseFloat(line.credit), 0);
+  // Compare in cents: floating-point sums can differ by tiny amounts.
+  const totalDebit = journal.reduce((sum, line) => sum + toCents(Number.parseFloat(line.debit)), 0);
+  const totalCredit = journal.reduce(
+    (sum, line) => sum + toCents(Number.parseFloat(line.credit)),
+    0,
+  );
   return totalDebit === totalCredit;
 }
 
@@ -69,7 +90,7 @@ export function calculateSwap(eth: number, eurc: number, inputAmount: number): S
   const newEurcReserve = eurc + inputAfterFee;
   const newEthReserve = k / newEurcReserve;
   const outputEth = eth - newEthReserve;
-  const priceImpact = Math.abs(((outputEth / inputAmount) / (eth / eurc) - 1) * 100);
+  const priceImpact = Math.abs((outputEth / inputAmount / (eth / eurc) - 1) * 100);
 
   return {
     outputEth,
@@ -157,8 +178,11 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-function csvCell(value: string | number): string {
-  return `"${String(value).replaceAll('"', '""')}"`;
+export function csvCell(value: string | number): string {
+  let text = String(value);
+  // Spreadsheet formula injection: a cell starting with = + - @ would run as a formula in Excel.
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replaceAll('"', '""')}"`;
 }
 
 export function exportAuditCsv(entries: AuditEntry[]) {
@@ -183,13 +207,16 @@ export function exportAuditCsv(entries: AuditEntry[]) {
     headers.join(","),
     ...rows.map((row) => headers.map((header) => csvCell(row[header])).join(",")),
   ].join("\n");
-  downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), "AQUILYNX_IFRS_Audit_Ledger_2026.csv");
+  downloadBlob(
+    new Blob([csv], { type: "text/csv;charset=utf-8" }),
+    "AQUILYNX_Audit_Ledger_DEMO.csv",
+  );
 }
 
 export function exportAuditJson(entries: AuditEntry[]) {
   if (entries.length === 0) return;
   downloadBlob(
     new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" }),
-    "AQUILYNX_DAC8_CARF_Export_2026.json",
+    "AQUILYNX_Audit_Export_DEMO.json",
   );
 }

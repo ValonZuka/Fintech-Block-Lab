@@ -1,117 +1,82 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-/// @title EuroBridgeAudit - Compliant Payment Contract
-/// @notice Handles B2B payments with KYC whitelist, Travel Rule compliance, and audit logging
-contract EuroBridgeAudit is ReentrancyGuard {
-    // Custom errors for gas efficiency
+/// @title EuroBridgeAudit
+/// @notice Lab contract: a payment goes through only if the recipient is on the KYC whitelist and the
+///         Travel Rule payload hash has not been used before. Demo only, not audited.
+/// @dev Requires OpenZeppelin Contracts 5.x (ReentrancyGuard lives in utils/).
+contract EuroBridgeAudit is Ownable, ReentrancyGuard {
     error NotAuthorized();
     error NotWhitelisted();
-    error InvalidAmount();
-    error ZeroInvoice();
+    error ZeroAddress();
     error ZeroAmount();
+    error EmptyTravelRuleHash();
+    error EmptyInvoice();
+    error DuplicateTravelRule();
+    error TransferFailed();
 
-    // Role-based access control
-    address private _owner;
     address public complianceOfficer;
-
-    modifier onlyOwner() {
-        if (msg.sender != _owner) revert NotAuthorized();
-        _;
-    }
-
-    modifier onlyComplianceOfficer() {
-        if (msg.sender != complianceOfficer && msg.sender != _owner) revert NotAuthorized();
-        _;
-    }
-
-    // KYC whitelist mapping
     mapping(address => bool) public whitelistedEntities;
-
-    // Travel Rule hash tracking to prevent replay attacks
     mapping(bytes32 => bool) public recordedTravelRuleHashes;
 
-    // Events for off-chain indexing
+    // Solidity allows at most 3 indexed parameters; invoiceId stays non-indexed so it can be read from the log.
     event PaymentAudited(
         address indexed sender,
         address indexed recipient,
         bytes32 indexed travelRuleHash,
-        string indexed invoiceId,
+        string invoiceId,
         uint256 amount
     );
+    event WhitelistUpdated(address indexed entity, bool allowed);
+    event ComplianceOfficerUpdated(address indexed officer);
 
-    constructor(address _complianceOfficer) {
-        _owner = msg.sender;
-        complianceOfficer = _complianceOfficer;
+    constructor(address officer) Ownable(msg.sender) {
+        if (officer == address(0)) revert ZeroAddress();
+        complianceOfficer = officer;
+        emit ComplianceOfficerUpdated(officer);
     }
 
-    /// @dev Owner can transfer ownership to complianceOfficer or another address
-    function transferOwnership(address newOwner) external onlyOwner {
-        require(newOwner != address(0), "Zero address");
-        _owner = newOwner;
+    modifier onlyComplianceOfficer() {
+        if (msg.sender != complianceOfficer && msg.sender != owner()) revert NotAuthorized();
+        _;
     }
 
-    /// @notice Execute a compliant payment with Travel Rule compliance
-    /// @param recipient Payable address to receive funds
-    /// @param travelRuleHash SHA-256 hash of off-chain Travel Rule JSON payload
-    /// @param invoiceId Unique invoice identifier
     function executeCompliantPayment(
         address payable recipient,
         bytes32 travelRuleHash,
         string calldata invoiceId
     ) external payable onlyComplianceOfficer nonReentrant {
-        // Validate inputs
-        require(recipient != address(0), "Zero recipient");
-        require(bytesToString(travelRuleHash) != "", "Zero travelRuleHash");
-        require(bytesToString(invoiceId) != "", "Zero invoiceId");
-        require(msg.value > 0, "Zero amount");
+        if (recipient == address(0)) revert ZeroAddress();
+        if (travelRuleHash == bytes32(0)) revert EmptyTravelRuleHash();
+        if (bytes(invoiceId).length == 0) revert EmptyInvoice();
+        if (msg.value == 0) revert ZeroAmount();
+        if (!whitelistedEntities[recipient]) revert NotWhitelisted();
+        if (recordedTravelRuleHashes[travelRuleHash]) revert DuplicateTravelRule();
 
-        // Check KYC whitelist
-        if (!whitelistedEntities[recipient]) {
-            revert NotWhitelisted();
-        }
-
-        // Check for duplicate/replay attacks
-        if (recordedTravelRuleHashes[travelRuleHash]) {
-            revert NotAuthorized(); // Or specific error if desired
-        }
-
-        // Record the hash to prevent replay
+        // Effects before the external call (checks-effects-interactions).
         recordedTravelRuleHashes[travelRuleHash] = true;
-
-        // Effects: transfer funds (Checks-Effects-Interactions pattern)
-        (bool success,) = recipient.call{value: msg.value}("");
-        require(success, "Transfer failed");
-
-        // Interactions: emit event
         emit PaymentAudited(msg.sender, recipient, travelRuleHash, invoiceId, msg.value);
+
+        (bool ok, ) = recipient.call{value: msg.value}("");
+        if (!ok) revert TransferFailed();
     }
 
-    /// @dev Helper to convert bytes32 to string (for debugging)
-    function bytesToString(bytes32 data) public pure returns (string memory) {
-        return string(abi.encodePacked(data));
-    }
-
-    /// @dev Owner can update the compliance officer
-    function setComplianceOfficer(address newOfficer) external onlyOwner {
-        require(newOfficer != address(0), "Zero address");
-        complianceOfficer = newOfficer;
-    }
-
-    /// @dev Add an entity to the KYC whitelist
     function addToWhitelist(address entity) external onlyOwner {
         whitelistedEntities[entity] = true;
+        emit WhitelistUpdated(entity, true);
     }
 
-    /// @dev Remove an entity from the KYC whitelist
     function removeFromWhitelist(address entity) external onlyOwner {
         whitelistedEntities[entity] = false;
+        emit WhitelistUpdated(entity, false);
     }
 
-    /// @dev View the contract owner
-    function owner() external view returns (address) {
-        return _owner;
+    function setComplianceOfficer(address officer) external onlyOwner {
+        if (officer == address(0)) revert ZeroAddress();
+        complianceOfficer = officer;
+        emit ComplianceOfficerUpdated(officer);
     }
 }
